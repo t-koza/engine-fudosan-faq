@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>よくある質問 | エンジン不動産</title>
+    <meta name="description" content="エンジン不動産のよくある質問。お部屋探しの流れ、初期費用、契約、保証会社、キャンセルなど、賃貸でよくある疑問にお答えします。">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #5a4fcf;
+            --primary-dark: #4338a8;
+            --primary-light: #8b7fee;
+            --accent: #f59e0b;
+            --bg: #fafaff;
+            --surface: #ffffff;
+            --text: #1a1a2e;
+            --text-muted: #6b7280;
+            --border: #e5e7eb;
+            --shadow-sm: 0 1px 2px rgba(90, 79, 207, 0.04);
+            --shadow-md: 0 4px 12px rgba(90, 79, 207, 0.08);
+            --shadow-lg: 0 12px 32px rgba(90, 79, 207, 0.12);
+            --radius: 14px;
+            --radius-sm: 8px;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+
+        body {
+            font-family: "Inter", "Noto Sans JP", -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.75;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a { color: inherit; text-decoration: none; }
+
+        /* ---------- ヘッダー ---------- */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: saturate(180%) blur(20px);
+            -webkit-backdrop-filter: saturate(180%) blur(20px);
+            border-bottom: 1px solid rgba(229, 231, 235, 0.6);
+        }
+        .header-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0.9rem 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-weight: 700;
+            font-size: 1.05rem;
+            color: var(--text);
+        }
+        .logo-mark {
+            width: 32px;
+            height: 32px;
+            border-radius: 9px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            display: grid;
+            place-items: center;
+            color: #fff;
+            font-weight: 800;
+            box-shadow: 0 4px 10px rgba(90, 79, 207, 0.3);
+        }
+        .header-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.55rem 1.1rem;
+            background: var(--primary);
+            color: #fff;
+            border-radius: 999px;
+            font-weight: 600;
+            font-size: 0.88rem;
+            transition: transform .15s ease, box-shadow .15s ease;
+        }
+        .header-cta:hover { transform: translateY(-1px); box-shadow: 0 8px 20px rgba(90, 79, 207, 0.35); }
+
+        /* ---------- ヒーロー ---------- */
+        .hero {
+            position: relative;
+            padding: 5rem 1.5rem 3.5rem;
+            text-align: center;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: "";
+            position: absolute; inset: 0;
+            background:
+                radial-gradient(circle at 20% 30%, rgba(139, 127, 238, 0.18), transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(245, 158, 11, 0.12), transparent 50%),
+                radial-gradient(circle at 50% 100%, rgba(90, 79, 207, 0.15), transparent 60%);
+            z-index: -1;
+        }
+        .hero-badge {
+            display: inline-block;
+            padding: 0.35rem 0.9rem;
+            background: rgba(90, 79, 207, 0.1);
+            color: var(--primary);
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            margin-bottom: 1.2rem;
+            letter-spacing: 0.02em;
+        }
+        .hero h1 {
+            font-size: clamp(1.9rem, 4vw, 2.8rem);
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            line-height: 1.3;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--text) 30%, var(--primary) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .hero p {
+            max-width: 620px;
+            margin: 0 auto;
+            color: var(--text-muted);
+            font-size: 1.02rem;
+        }
+
+        /* ---------- 検索バー ---------- */
+        .search-wrap {
+            max-width: 580px;
+            margin: 2rem auto 0;
+            position: relative;
+        }
+        .search-input {
+            width: 100%;
+            padding: 1rem 1rem 1rem 3rem;
+            border: 1.5px solid var(--border);
+            background: var(--surface);
+            border-radius: var(--radius);
+            font-size: 1rem;
+            font-family: inherit;
+            color: var(--text);
+            box-shadow: var(--shadow-sm);
+            transition: border-color .2s, box-shadow .2s;
+        }
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(90, 79, 207, 0.12);
+        }
+        .search-wrap svg {
+            position: absolute;
+            left: 1rem; top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            pointer-events: none;
+        }
+
+        /* ---------- カテゴリチップ ---------- */
+        .chips {
+            max-width: 1100px;
+            margin: 2.5rem auto 0;
+            padding: 0 1.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.55rem;
+            justify-content: center;
+        }
+        .chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.55rem 1rem;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--text);
+            transition: all .18s ease;
+            cursor: pointer;
+        }
+        .chip:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-sm);
+        }
+
+        /* ---------- メイン ---------- */
+        main {
+            max-width: 880px;
+            margin: 3rem auto 4rem;
+            padding: 0 1.5rem;
+        }
+
+        .section-title {
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 0.6rem;
+        }
+        .section-heading {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            letter-spacing: -0.01em;
+        }
+
+        /* ---------- FAQ カード ---------- */
+        .faq {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            margin-bottom: 0.9rem;
+            overflow: hidden;
+            transition: border-color .2s, box-shadow .2s;
+        }
+        .faq:hover { border-color: rgba(90, 79, 207, 0.3); box-shadow: var(--shadow-sm); }
+        .faq[open] {
+            border-color: rgba(90, 79, 207, 0.4);
+            box-shadow: var(--shadow-md);
+        }
+
+        .faq summary {
+            list-style: none;
+            cursor: pointer;
+            padding: 1.3rem 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-weight: 600;
+            font-size: 1.02rem;
+        }
+        .faq summary::-webkit-details-marker { display: none; }
+        .faq-icon {
+            flex-shrink: 0;
+            width: 38px;
+            height: 38px;
+            display: grid;
+            place-items: center;
+            border-radius: 10px;
+            background: linear-gradient(135deg, rgba(90, 79, 207, 0.1), rgba(139, 127, 238, 0.15));
+            color: var(--primary);
+        }
+        .faq-q-text { flex: 1; }
+        .faq-toggle {
+            flex-shrink: 0;
+            color: var(--text-muted);
+            transition: transform .25s ease;
+        }
+        .faq[open] .faq-toggle { transform: rotate(180deg); color: var(--primary); }
+
+        .faq-body {
+            padding: 0 1.5rem 1.6rem;
+            color: var(--text);
+        }
+        .faq-body > * + * { margin-top: 0.9rem; }
+        .faq-body p { font-size: 0.96rem; line-height: 1.8; color: #374151; }
+        .faq-body ul { padding-left: 0; list-style: none; }
+        .faq-body ul li {
+            position: relative;
+            padding-left: 1.5rem;
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+            color: #374151;
+        }
+        .faq-body ul li::before {
+            content: "";
+            position: absolute;
+            left: 0; top: 0.7em;
+            width: 6px; height: 6px;
+            background: var(--primary);
+            border-radius: 50%;
+        }
+        .faq-body h3 {
+            font-size: 1.05rem;
+            font-weight: 700;
+            margin-top: 1.4rem;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .faq-body h3::before {
+            content: "";
+            width: 4px; height: 1.05rem;
+            background: var(--primary);
+            border-radius: 2px;
+        }
+
+        /* ---------- 図 ---------- */
+        figure { margin: 1.2rem 0; text-align: center; }
+        figure img {
+            max-width: 100%; height: auto;
+            border-radius: var(--radius-sm);
+        }
+        figcaption {
+            margin-top: 0.6rem;
+            font-size: 0.82rem;
+            color: var(--text-muted);
+        }
+
+        /* ---------- テーブル ---------- */
+        .table-wrap {
+            overflow-x: auto;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border);
+            margin-top: 0.8rem;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+        thead { background: linear-gradient(180deg, #f8f7ff 0%, #f1efff 100%); }
+        th {
+            padding: 0.85rem 1rem;
+            text-align: left;
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 0.85rem;
+            white-space: nowrap;
+            border-bottom: 1px solid var(--border);
+        }
+        td {
+            padding: 0.85rem 1rem;
+            border-bottom: 1px solid var(--border);
+            color: #374151;
+            vertical-align: top;
+        }
+        tbody tr:last-child td { border-bottom: none; }
+        tbody tr:hover { background: rgba(90, 79, 207, 0.03); }
+        td:first-child { font-weight: 600; color: var(--text); white-space: nowrap; }
+        td:nth-child(2) { color: var(--primary); font-weight: 500; white-space: nowrap; }
+
+        /* ---------- 検索なし状態 ---------- */
+        .no-results {
+            text-align: center;
+            padding: 3rem 1rem;
+            color: var(--text-muted);
+            display: none;
+        }
+        .no-results.show { display: block; }
+
+        /* ---------- CTAバナー ---------- */
+        .cta-card {
+            margin: 4rem auto 0;
+            max-width: 880px;
+            padding: 2.5rem 2rem;
+            border-radius: var(--radius);
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: #fff;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .cta-card::before {
+            content: "";
+            position: absolute;
+            top: -40%; right: -10%;
+            width: 50%; height: 180%;
+            background: radial-gradient(circle, rgba(255,255,255,0.18), transparent 70%);
+            pointer-events: none;
+        }
+        .cta-card h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.6rem;
+        }
+        .cta-card p {
+            opacity: 0.9;
+            font-size: 0.96rem;
+            margin-bottom: 1.5rem;
+        }
+        .cta-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.85rem 1.8rem;
+            background: #fff;
+            color: var(--primary);
+            border-radius: 999px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            transition: transform .15s, box-shadow .15s;
+        }
+        .cta-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.2);
+        }
+
+        /* ---------- フッター ---------- */
+        footer {
+            margin-top: 4rem;
+            padding: 2.5rem 1.5rem;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            border-top: 1px solid var(--border);
+        }
+        footer a { color: var(--primary); }
+
+        /* ---------- レスポンシブ ---------- */
+        @media (max-width: 600px) {
+            .hero { padding: 3.5rem 1.25rem 2.5rem; }
+            .header-cta span { display: none; }
+            main { margin: 2rem auto 3rem; padding: 0 1rem; }
+            .faq summary { padding: 1.1rem 1.2rem; font-size: 0.98rem; }
+            .faq-body { padding: 0 1.2rem 1.3rem; }
+            .cta-card { padding: 2rem 1.5rem; margin-top: 3rem; }
+        }
+
+        /* ---------- スムーズなアコーディオン開閉 ---------- */
+        .faq[open] summary { padding-bottom: 0.6rem; }
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .faq[open] .faq-body { animation: slideDown .25s ease; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-inner">
+            <a href="#" class="logo">
+                <span class="logo-mark">E</span>
+                <span>エンジン不動産</span>
+            </a>
+            <a href="#contact" class="header-cta">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                <span>お問い合わせ</span>
+            </a>
+        </div>
+    </header>
+
+    <section class="hero">
+        <span class="hero-badge">よくあるご質問</span>
+        <h1>賃貸契約のギモン、<br>まとめてお答えします。</h1>
+        <p>お部屋探しから契約・入居まで、お客様からよくいただくご質問をまとめました。気になる項目を検索、またはカテゴリから選んでご覧ください。</p>
+
+        <div class="search-wrap">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" id="search" class="search-input" placeholder="キーワードで検索（例：初期費用、保証会社）">
+        </div>
+
+        <div class="chips">
+            <a href="#search-flow" class="chip">🔍 部屋探し</a>
+            <a href="#key-flow" class="chip">🔑 鍵の受取り</a>
+            <a href="#initial-cost" class="chip">💴 初期費用</a>
+            <a href="#advanced-apply" class="chip">📝 先行申込</a>
+            <a href="#advanced-contract" class="chip">📋 先行契約</a>
+            <a href="#documents" class="chip">📄 必要書類</a>
+            <a href="#guarantee" class="chip">🛡️ 保証会社</a>
+            <a href="#broker-fee" class="chip">💼 仲介手数料</a>
+            <a href="#cancellations" class="chip">↩️ キャンセル</a>
+            <a href="#extras" class="chip">❓ その他</a>
+        </div>
+    </section>
+
+    <main>
+        <div class="section-title">FAQ</div>
+        <h2 class="section-heading">気になる項目を選んでください</h2>
+
+        <div id="faq-list">
+
+            <details class="faq" id="search-flow" data-keywords="部屋探し 内見 検索 物件 予約">
+                <summary>
+                    <span class="faq-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                    </span>
+                    <span class="faq-q-text">お部屋探しの流れは？</span>
+                    <svg class="faq-toggle" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                </summary>
+                <div class="faq-body">
+                    <p>理想のお部屋に出会うための一般的なステップをご紹介します。まずは希望条件を整理し、エリアや予算に合った物件を調べることから始まります。その後、内見予約を行い実際にお部屋を確認し、気に入った物件が見つかれば申込・審査を経て契約へと進みます。</p>
+                    <figure>
+                        <img src="images/room_search_flow.png" alt="お部屋探しの流れ">
+                        <figcaption>物件検索から内見予約、内見、申込、契約、引越までのフロー</figcaption>
+                    </figure>
+                    <p>物件を選ぶ際には、周辺環境や駅からの距離、日当たり、設備などを確認しましょう。オンライン内見や360度カメラを活用する物件も増えています。内見後は申込書を提出し、審査を通過すると契約手続きへ進みます。契約書類をよく確認し、不明点があれば担当者へ相談しましょう。</p>
+                </div>
+            </details>
+
+            <details class="faq" id="key-flow" data-keywords="鍵 受取 入居 契約 支払い">
+                <summary>
+                    <span class="faq-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
+                    </span>
+                    <span class="faq-q-text">鍵の受け取りまでの流れは？</span>
+                    <svg class="faq-toggle" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                </summary>
+                <div class="faq-body">
+                    <p>物件の申込から鍵を受け取るまでの手順は、契約内容の確認と費用の支払いが中心となります。審査に通過した後に契約書を作成し、初期費用を支払うことで鍵を受け取ることができます。</p>
+                    <figure>
+                        <img src="images/key_receive_flow.png" alt="鍵受け取りまでの流れ">
+                        <figcaption>申込から契約、初期費用支払い、鍵受け取り、入居までの流れ</figcaption>
+                    </figure>
+                    <p>契約書は重要事項説明書とあわせて確認し、署名・捺印後に提出します。初期費用として、敷金・礼金・保証会社利用料・仲介手数料などを契約前に支払います。支払い完了後、管理会社または仲介会社から鍵を受け取り、入居日以降にお部屋へ入ることができます。</p>
+                </div>
+            </details>
+
+            <details class="faq" id="initial-cost" data-keywords="初期費用 敷金 礼金 仲介手数料 火災保険 鍵交換">
+                <summary>
+                    <span class="faq-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                    </span>
+                    <span class="faq-q-text">初期費用はどれくらいかかりますか？</span>
+                    <svg class="faq-toggle" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                </summary>
+                <div class="faq-body">
+                    <p>賃貸物件を契約する際には、家賃のほかにさまざまな初期費用が発生します。以下の表は一般的な初期費用の内訳と概算目安です。</p>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr><th>費用項目</th><th>目安</th><th>説明</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>敷金</td><td>賃料の1〜2ヶ月分</td><td>退去時の原状回復費用に充当されます。退去時に差し引いたうえで返金されます。</td></tr>
+                                <tr><td>礼金</td><td>賃料の0〜2ヶ月分</td><td>大家さんへの謝礼として支払う費用で、返金はありません。最近は礼金ゼロの物件も増えています。</td></tr>
+                                <tr><td>保証会社利用料</td><td>賃料の半月〜1ヶ月分</td><td>連帯保証人の代わりに保証会社を利用する場合に必要となります。</td></tr>
+                                <tr><td>仲介手数料</td><td>賃料の0.5〜1ヶ月分+税</td><td>仲介会社に支払う費用です。上限は法律で家賃の1ヶ月分と定められています。</td></tr>
+                                <tr><td>火災保険料</td><td>1.5〜2万円/2年</td><td>入居中の火災や水漏れに備える保険です。契約時に一括で支払います。</td></tr>
+                                <tr><td>鍵交換費</td><td>1〜3万円</td><td>前入居者と鍵を交換する費用。物件によっては不要な場合もあります。</td></tr>
+                                <tr><td>日割り家賃</td><td>家賃1ヶ月を日割り</td><td>入居日からその月末までの家賃を支払います。</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p>物件によっては他にも消毒費や安心サポート費用が必要になることがあります。初期費用は物件情報に記載されていることが多いので、契約前に担当者に確認しましょう。</p>
+                </div>
+            </details>
+
+            <details class="faq" id="advanced-apply" data-keywords="先行申込 新築 リフォーム 優先 内見前">
+                <summary>
+                    <span class="faq-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+                    </span>
+                    <span class="faq-q-text">先行申し込みとは？</span>
+                    <svg class="faq-toggle" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                </summary>
+                <div class="faq-body">
+                    <p>先行申し込みとは、内見前に物件を押さえておくための申込制度です。新築物件や人気物件は完成前や公開直後から申し込みが入ることが多く、他の入居希望者より先に申し込みを入れることで優先的に審査を受けられます。</p>
+                    <p>ただし、先行申し込みは内見前に行うため、実際に物件を見ていない状態で契約に進む可能性があります。契約を辞退する場合には手付金が返金されないこともあるので、物件資料や周辺環境をよく調べたうえで判断しましょう。</p>
+                    <ul>
+                        <li>建築中やリフォーム中の物件に利用されることが多い</li>
+                        <li>審査に通過しても契約締結までキャンセルできる場合とできない場合がある</li>
+                        <li>仲介会社や管理会社によって運用が異なるため、事前に確認が必要</li>
+                    </ul>
+                </div>
+            </details>
+
+            <details class="faq" id="advanced-contract" data-keywords="先行契約 内見前 違約金 遠方 転勤">
+                <summary>
+                    <span class="faq-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><polyline points="9 13 11 15 15 11"/></svg>
+                    </span>
+                    <span class="faq-q-text">先行契約とは？</span>
+                    <svg class="faq-toggle" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                </summary>
+                <div class="faq-body">
+                    <p>先行契約は、完成前やリフォーム中の物件について、内見を行う前に本契約を締結する制度です。人気物件の確保や遠方からの転居など、内見の時間が取れない場合に利用されることがあります。</p>
+                    <p>先行申し込みと違い、契約締結後はキャンセルが難しくなるため、図面や写真、現地周辺の情報を十分に確認する必要があります。特に、物件設備や日当たり、眺望などは完成してみないとわからない部分もあるため、リスクを理解したうえで契約を進めましょう。</p>
+                    <ul>
+                        <li>契約後のキャンセルは違約金が発生する場合がある</li>
+                        <li>入居予定日や設備の仕様が変更になる可能性もあるので契紂書を細かく確認する</li>
+                        <li>遠方からの転勤者や新築物件の確保に利用されることが多い</li>
+                    </ul>
+                </div>
+            </details>
+
+            <details class="faq" id="documents" data-keywords="必要書類 本人確認 収入証明 住民票 印鑑">
+                <summary>
+                    <span class="faq-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                    </span>
+                    <span class="faq-q-text">必要書類は何ですか？</span>
+                    <svg class="faq-toggle" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                </summary>
+                <div class="faq-body">
+                    <p>賃貸契約時には身元や収入を確認するための書類が必要となります。主な提出書類は以下のとおりです。</p>
+                    <ul>
+                        <li>本人確認書類（運転免許証、マイナンバーカード、パスポートなど）</li>
+                        <li>収入証明書（源泉徴収票、給与明細、課税証明書など）</li>
+                        <li>在職証明書または雇用証明書</li>
+                        <li>住民票の写し（発行から3ヶ月以内）</li>
+                        <li>印鑑登録証明書（連帯保証人がいる場合）</li>
+                        <li>学生の場合は学生証や合格通知書</li>
+                    </ul>
+                    <p>保証会社を利用する場合には別途申込書や同意書の提出が必要になります。提出書類は物件や管理会社によって異なる場合があるため、担当者からの案内を確認しましょう。</p>
+                </div>
+            </details>
+
+            <details class="faq" id="guarantee" data-keywords="保証会社 連帯保証人 滞納 審査 保証料">
+                <summary>
+                    <span class="faq-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    </span>
+                    <span class="faq-q-text">保証会社とは？</span>
+                    <svg class="faq-toggle" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                </summary>
+                <div class="faq-body">
+                    <p>保証会社は、賃貸契約において連帯保証人の役割を担う会社です。入居者が家賃を滞納した場合にオーナーへ立替払いを行い、その後入居者に請求します。近年は保証会社の利用が義務付けられている物件が増えており、保証人を用意できない方でも契約しやすくなっています。</p>
+                    <p>保証料は初回保証料と更新料に分かれており、初回保証料は賃料等の50〜100%程度、更新料は毎年1万円前後が一般的です。保証会社によって審査基準や費用が異なるため、複数の会社から選択できる場合は比較検討すると良いでしょう。</p>
+                </div>
+            </details>
+
+            <details class="faq" id="broker-fee" data-keywords="仲介手数料 1ヶ月分 半月分 無料 キャンペーン">
+                <summary>
+                    <span class="faq-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+                    </span>
+                    <span class="faq-q-text">仲介手数料はいくらですか？</span>
+                    <svg class="faq-toggle" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                </summary>
+                <div class="faq-body">
+                    <p>仲介手数料とは、物件の紹介や契約手続きをサポートしてくれる不動産仲介会社に支払う報酬です。宅地建物取引業法により、賃貸住宅の仲介手数料の上限は「家賃の1ヶ月分＋消費税」と定められています。キャンペーン物件では半月分や無料となるケースもあります。</p>
+                    <p>手数料の支払い時期は契約締結時が一般的で、契約が成立しない限り請求されません。また、仲介手数料は物件を紹介する不動産会社ごとに異なるため、いくつかの店舗で条件を比較すると費用を抑えられる場合があります。</p>
+                </div>
+            </details>
+
+            <details class="faq" id="cancellations" data-keywords="キャンセル 違約金 手付金 解約 申込金">
+                <summary>
+                    <span class="faq-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+                    </span>
+                    <span class="faq-q-text">キャンセルはできますか？</span>
+                    <svg class="faq-toggle" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                </summary>
+                <div class="faq-body">
+                    <p>申し込み後や契約締結後にキャンセルをする場合、タイミングによって扱いが変わります。申込段階であれば基本的にキャンセルは可能ですが、事前に支払った申込金や手付金が返金されない場合もあります。</p>
+                    <p>契約書に署名・捺印してしまうと正式な契約となるため、キャンセルには違約金が発生したり、支払い済みの礼金や仲介手数料が返金されないことがあります。キャンセルを検討する際は、早めに担当者べ相談し、契約書に記載されている解約条項を確認しましょう。</p>
+                </div>
+            </details>
+
+            <details class="faq" id="extras" data-keywords="更新料 退去 原状回復 その他">
+                <summary>
+                    <span class="faq-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                    </span>
+                    <span class="faq-q-text">その他のご質問</span>
+                    <svg class="faq-toggle" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                </summary>
+                <div class="faq-body">
+                    <p>ここでは、上記以外によくお問い合わせいただく事項についてまとめました。</p>
+                    <h3>更新料とは？</h3>
+                    <p>賃貸契約は通常2年間などの期間で締結され、契約期間が満了した後も入居を継続する場合には更新手続きが必要です。その際に支払うのが更新料で、相場は家賃の0.5〜1ヶ月分程度です。更新料の有無や金額は契約内容によって異なるので、契約時に確認しておきましょう。</p>
+                    <h3>退去時の費用は？</h3>
+                    <p>退去時には、お部屋を入居時の状態に戻すための原状回復費用が発生します。敷金から差し引かれるのが一般的ですが、故意または過失による傷や破損がある場合は追加で請求されることがあります。退去前には掃除や設備の確認を行い、管理会社立会いのもとで最終的な費用を決定します。</p>
+                    <p>その他にもご不明点がありましたら、お気軽に担当スタッフまでお問い合わせください。</p>
+                </div>
+            </details>
+
+        </div>
+
+        <div class="no-results" id="no-results">
+            <p>該当する質問が見つかりませんでした。</p>
+            <p style="margin-top:0.5rem;font-size:0.85rem;">別のキーワードでお試しいただくか、直接お問い合わせください。</p>
+        </div>
+
+        <div class="cta-card" id="contact">
+            <h2>解決しなかった疑問は、お気軽に。</h2>
+            <p>専任スタッフが、あなたのお部屋探しを丁寧にサポートします。</p>
+            <a href="mailto:info@engine-fudosan.example" class="cta-btn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                スタッフに問い合わせる
+            </a>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 エンジン不動産. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // 検索フィルター
+        const search = document.getElementById('search');
+        const faqs = document.querySelectorAll('.faq');
+        const noResults = document.getElementById('no-results');
+        const chips = document.querySelectorAll('.chip');
+
+        search.addEventListener('input', (e) => {
+            const q = e.target.value.trim().toLowerCase();
+            let visibleCount = 0;
+            faqs.forEach(faq => {
+                const text = (faq.textContent + ' ' + (faq.dataset.keywords || '')).toLowerCase();
+                const match = !q || text.includes(q);
+                faq.style.display = match ? '' : 'none';
+                if (match) visibleCount++;
+                if (q && match) faq.open = true;
+                if (!q) faq.open = false;
+            });
+            noResults.classList.toggle('show', visibleCount === 0);
+        });
+
+        // チップクリックで該当セクションを開く
+        chips.forEach(chip => {
+            chip.addEventListener('click', (e) => {
+                const id = chip.getAttribute('href').slice(1);
+                const target = document.getElementById(id);
+                if (target) target.open = true;
+            });
+        });
+    </script>
+</body>
+</html>
